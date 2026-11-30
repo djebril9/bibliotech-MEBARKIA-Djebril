@@ -22,7 +22,7 @@
                 <h2 class="h5">Sous le capot</h2>
                 <ul>
                     <li>Architecture MVC avec Laravel {{ app()->version() }}</li>
-                    <li>Base de données MySQL, gérée par migrations</li>
+                    <li>Base de données SQLite, gérée par migrations</li>
                     <li>Vues Blade et Bootstrap 5</li>
                     <li>Environnement GitHub Codespaces identique pour tous</li>
                 </ul>
