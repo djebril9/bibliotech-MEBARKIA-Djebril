@@ -9,6 +9,25 @@ use Illuminate\View\View;
 class AccueilController extends Controller
 {
     /**
+     * Tableau public du fonds par catégorie active.
+     */
+    public function tableauBord(): View
+    {
+        $categories = Categorie::actives()
+            ->withCount([
+                'livres',
+                'livres as livres_disponibles_count' => fn ($query) => $query->where('disponible', true),
+            ])
+            ->orderByDesc('livres_count')
+            ->orderBy('nom')
+            ->get();
+
+        return view('tableau-bord', [
+            'categories' => $categories,
+        ]);
+    }
+
+    /**
      * Page d'accueil : quelques chiffres et trois livres mis en avant.
      */
     public function index(): View

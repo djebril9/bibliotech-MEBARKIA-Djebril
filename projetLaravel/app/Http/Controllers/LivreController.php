@@ -10,6 +10,22 @@ use Illuminate\View\View;
 class LivreController extends Controller
 {
     /**
+     * Vitrine des six derniers ouvrages disponibles.
+     */
+    public function nouveautes(): View
+    {
+        $livres = Livre::with('categorie')
+            ->disponible()
+            ->latest('created_at')
+            ->take(6)
+            ->get();
+
+        return view('livres.nouveautes', [
+            'livres' => $livres,
+        ]);
+    }
+
+    /**
      * Catalogue public : tous les livres, avec leur catégorie.
      */
     public function index(): View

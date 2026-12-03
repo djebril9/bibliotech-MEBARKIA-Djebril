@@ -50,8 +50,23 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">
-                            <i class="fas fa-info-circle"></i> À propos
+                        <a class="nav-link {{ request()->routeIs('nouveautes*') ? 'active' : '' }}" href="{{ route('nouveautes') }}">
+                            <i class="fas fa-star"></i> Nouveautés
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('tableau-bord', 'dashboard', 'fonds.dashboard') ? 'active' : '' }}" href="{{ route('tableau-bord') }}">
+                            <i class="fas fa-chart-column"></i> Tableau du fonds
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('about', 'presentation', 'mediatheque.presentation', 'contact') ? 'active' : '' }}" href="{{ route('presentation') }}">
+                            <i class="fas fa-info-circle"></i> La médiathèque
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">
+                            <i class="fas fa-clock"></i> Horaires
                         </a>
                     </li>
                 </ul>

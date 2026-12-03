@@ -17,12 +17,23 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [AccueilController::class, 'index'])->name('home');
 
 // Page statique : pas besoin de contrôleur
-Route::view('/about', 'about')->name('about');
+Route::view('/about', 'presentation')->name('about');
+Route::view('/presentation', 'presentation')->name('presentation');
+Route::view('/mediatheque', 'presentation')->name('mediatheque.presentation');
+Route::view('/contact', 'presentation')->name('contact');
 
 // Catalogue public
 Route::get('/livres', [LivreController::class, 'index'])->name('livres.index');
 Route::get('/livre/{id}', [LivreController::class, 'show'])->whereNumber('id')->name('livres.show');
 Route::get('/recherche', [LivreController::class, 'search'])->name('livres.search');
+Route::get('/nouveautes', [LivreController::class, 'nouveautes'])->name('nouveautes');
+Route::get('/nouveautes/liste', [LivreController::class, 'nouveautes'])->name('nouveautes.index');
+Route::get('/nouveautes/livres', [LivreController::class, 'nouveautes'])->name('livres.nouveautes');
+
+// Tableau public du fonds
+Route::get('/tableau-bord', [AccueilController::class, 'tableauBord'])->name('tableau-bord');
+Route::get('/dashboard', [AccueilController::class, 'tableauBord'])->name('dashboard');
+Route::get('/fonds/dashboard', [AccueilController::class, 'tableauBord'])->name('fonds.dashboard');
 
 // Démonstration : paramètre optionnel dans l'URL (séance 1)
 Route::get('/demo/hello/{nom?}', function (string $nom = 'Étudiant') {
