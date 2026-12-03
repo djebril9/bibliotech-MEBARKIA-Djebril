@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Categorie;
+use App\Models\Editeur;
 use App\Models\Livre;
 use Illuminate\View\View;
 
@@ -13,6 +14,13 @@ class AccueilController extends Controller
      */
     public function tableauBord(): View
     {
+        $editeurs = Editeur::withCount('livres')
+            ->orderByDesc('livres_count')
+            ->orderBy('nom')
+            ->get();
+
+        $topEditeurIds = $editeurs->take(5)->pluck('id');
+
         $categories = Categorie::actives()
             ->withCount([
                 'livres',
@@ -24,6 +32,8 @@ class AccueilController extends Controller
 
         return view('tableau-bord', [
             'categories' => $categories,
+            'editeurs' => $editeurs,
+            'topEditeurIds' => $topEditeurIds,
         ]);
     }
 

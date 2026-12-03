@@ -36,6 +36,15 @@
                         <dt class="col-sm-3"><i class="fas fa-tag"></i> Catégorie</dt>
                         <dd class="col-sm-9">{{ $livre->categorie->nom ?? 'Non classé' }}</dd>
 
+                        <dt class="col-sm-3"><i class="fas fa-building"></i> Éditeur</dt>
+                        <dd class="col-sm-9">
+                            @if ($livre->editeur)
+                                <a href="{{ route('editeurs.show', $livre->editeur) }}">{{ $livre->editeur->nom }}</a>
+                            @else
+                                Non renseigné
+                            @endif
+                        </dd>
+
                         <dt class="col-sm-3"><i class="fas fa-calendar"></i> Année</dt>
                         <dd class="col-sm-9">{{ $livre->annee }}</dd>
 

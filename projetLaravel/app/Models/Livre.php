@@ -23,6 +23,7 @@ class Livre extends Model
         'couverture',
         'disponible',
         'categorie_id',
+        'editeur_id',
     ];
 
     protected function casts(): array
@@ -42,6 +43,11 @@ class Livre extends Model
         return $this->belongsTo(Categorie::class, 'categorie_id');
     }
 
+    public function editeur(): BelongsTo
+    {
+        return $this->belongsTo(Editeur::class, 'editeur_id');
+    }
+
     /**
      * Livres que l'on peut emprunter.
      */
@@ -59,7 +65,10 @@ class Livre extends Model
     {
         return $query->where(function (Builder $q) use ($terme) {
             $q->where('titre', 'like', '%'.$terme.'%')
-                ->orWhere('auteur', 'like', '%'.$terme.'%');
+                ->orWhere('auteur', 'like', '%'.$terme.'%')
+                ->orWhereHas('editeur', function (Builder $editeurQuery) use ($terme) {
+                    $editeurQuery->where('nom', 'like', '%'.$terme.'%');
+                });
         });
     }
 

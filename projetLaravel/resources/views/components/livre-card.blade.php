@@ -9,6 +9,11 @@
     <div class="card-body d-flex flex-column">
         <h5 class="card-title">{{ $livre->titre }}</h5>
         <p class="card-text text-muted">{{ $livre->auteur }}</p>
+        @if ($livre->editeur)
+            <a href="{{ route('editeurs.show', $livre->editeur) }}" class="text-decoration-none small mb-2">
+                <i class="fas fa-building"></i> {{ $livre->editeur->nom }}
+            </a>
+        @endif
 
         @if ($livre->categorie)
             <span class="badge mb-2" style="background-color: {{ $livre->categorie->couleur }}; width: fit-content;">

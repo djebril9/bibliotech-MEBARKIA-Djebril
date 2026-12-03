@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Categorie;
+use App\Models\Editeur;
 use App\Models\Livre;
 use Illuminate\Database\Seeder;
 
@@ -15,6 +16,7 @@ class LivreSeeder extends Seeder
     public function run(): void
     {
         $categorie = fn (string $slug) => Categorie::where('slug', $slug)->value('id');
+        $editeur = fn (string $nom) => Editeur::where('nom', $nom)->value('id');
 
         $livres = [
             ['Les Misérables', 'Victor Hugo', 1862, 1200, 'roman', true, 'Un chef-d\'œuvre de la littérature française qui suit la vie de Jean Valjean.'],
@@ -40,6 +42,9 @@ class LivreSeeder extends Seeder
         ];
 
         foreach ($livres as $i => [$titre, $auteur, $annee, $pages, $slug, $disponible, $resume]) {
+            $nomsEditeurs = ['Gallimard', 'Le Livre de Poche', 'J\'ai Lu', 'Denoël', 'Flammarion', 'Hachette', 'Pocket', 'Albin Michel'];
+            $editeurName = $nomsEditeurs[$i % count($nomsEditeurs)];
+
             Livre::updateOrCreate(
                 ['isbn' => sprintf('978-2-1234-%04d-%d', 5678 + $i, $i % 10)],
                 [
@@ -50,6 +55,7 @@ class LivreSeeder extends Seeder
                     'resume' => $resume,
                     'disponible' => $disponible,
                     'categorie_id' => $categorie($slug),
+                    'editeur_id' => $editeur($editeurName),
                 ]
             );
         }

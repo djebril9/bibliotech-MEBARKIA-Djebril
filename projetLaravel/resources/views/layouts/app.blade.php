@@ -55,6 +55,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('editeurs.*') ? 'active' : '' }}" href="{{ route('editeurs.index') }}">
+                            <i class="fas fa-building"></i> Éditeurs
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('tableau-bord', 'dashboard', 'fonds.dashboard') ? 'active' : '' }}" href="{{ route('tableau-bord') }}">
                             <i class="fas fa-chart-column"></i> Tableau du fonds
                         </a>
@@ -73,7 +78,7 @@
 
                 <form class="d-flex" action="{{ route('livres.search') }}" method="GET" role="search">
                     <input class="form-control me-2" type="search" name="q" aria-label="Rechercher"
-                           placeholder="Titre ou auteur…" value="{{ request('q') }}">
+                           placeholder="Titre, auteur ou éditeur…" value="{{ request('q') }}">
                     <button class="btn btn-outline-light" type="submit" aria-label="Lancer la recherche">
                         <i class="fas fa-search"></i>
                     </button>

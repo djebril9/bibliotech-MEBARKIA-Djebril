@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Categorie;
+use App\Models\Editeur;
 use App\Models\Livre;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -24,6 +25,7 @@ class LivreFactory extends Factory
             'resume' => $this->faker->paragraph(),
             'disponible' => true,
             'categorie_id' => Categorie::factory(),
+            'editeur_id' => Editeur::factory(),
         ];
     }
 

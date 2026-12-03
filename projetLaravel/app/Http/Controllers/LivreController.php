@@ -14,7 +14,7 @@ class LivreController extends Controller
      */
     public function nouveautes(): View
     {
-        $livres = Livre::with('categorie')
+        $livres = Livre::with(['categorie', 'editeur'])
             ->disponible()
             ->latest('created_at')
             ->take(6)
@@ -30,7 +30,7 @@ class LivreController extends Controller
      */
     public function index(): View
     {
-        $livres = Livre::with('categorie')->orderBy('titre')->get();
+        $livres = Livre::with(['categorie', 'editeur'])->orderBy('titre')->get();
 
         return view('livres.index', [
             'livres' => $livres,
@@ -48,9 +48,9 @@ class LivreController extends Controller
      */
     public function show(int $id): View
     {
-        $livre = Livre::with('categorie')->findOrFail($id);
+        $livre = Livre::with(['categorie', 'editeur'])->findOrFail($id);
 
-        $livresAssocies = Livre::with('categorie')
+        $livresAssocies = Livre::with(['categorie', 'editeur'])
             ->where('categorie_id', $livre->categorie_id)
             ->whereKeyNot($livre->id)
             ->take(3)
@@ -69,7 +69,7 @@ class LivreController extends Controller
     {
         $query = trim((string) $request->query('q', ''));
 
-        $livres = Livre::with('categorie')
+        $livres = Livre::with(['categorie', 'editeur'])
             ->when($query !== '', fn ($builder) => $builder->recherche($query))
             ->orderBy('titre')
             ->get();
